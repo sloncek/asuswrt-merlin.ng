@@ -1,0 +1,30 @@
+name: Language script regression
+
+on:
+  push:
+    paths:
+      - 'release/image/mklang.sh'
+      - 'release/image/tests/test-mklang-missing-language.sh'
+      - '.github/workflows/language-script-test.yml'
+  pull_request:
+    paths:
+      - 'release/image/mklang.sh'
+      - 'release/image/tests/test-mklang-missing-language.sh'
+      - '.github/workflows/language-script-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check shell syntax and regression
+        run: |
+          sh -n release/image/mklang.sh
+          sh -n release/image/tests/test-mklang-missing-language.sh
+          sh release/image/tests/test-mklang-missing-language.sh
