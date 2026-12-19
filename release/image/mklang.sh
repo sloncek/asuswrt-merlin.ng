@@ -30,7 +30,7 @@ for lang in $LANG ; do
 	
 	if [ ! -d ../src/router/www/lang_pack/${lang}_lang_pack/ ] ; then
 		echo "Cann't find \"$lang\" language package."
-		exit
+		exit 1
 	fi
 
 	rm -rf /tmp/www_m
